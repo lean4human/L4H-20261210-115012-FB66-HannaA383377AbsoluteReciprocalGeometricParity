@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115012-FB66-HannaA383377AbsoluteReciprocalGeometricParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Hanna’s conjecture that, in OEIS A383377, $a(n)$ is even for every natural number $n>1$.",
+          "title": "Hanna’s parity conjecture for OEIS A383377",
+          "value": "The first two coefficients are $a(0)=a(1)=1$, as shown in EXAMPLE. The conjecture asks whether reducing the series coefficientwise modulo $2$ gives exactly $1+x$."
+        },
+        "zh": {
+          "statement": "证明或否证 Hanna 的猜想。对每个大于 $1$ 的自然数 $n$，OEIS A383377 的第 $n$ 项 $a(n)$ 都是偶数。",
+          "title": "Hanna 关于 OEIS A383377 的偶性猜想",
+          "value": "EXAMPLE 给出前两项 $a(0)=a(1)=1$。猜想问的是，将级数的系数逐项模 $2$ 化简后，是否恰好得到 $1+x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, second entry, “Conjecture: a(n) is even for n > 1.” The sequence is defined in FORMULA (1)–(2).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A383377. The pinned TrureTuring declaration hanna_conjecture proves the parity assertion at every index n > 1. The companion declarations generating_equation and generating_unique identify its series with the one in the entry.",
+        "revision": "a570d37cd9652163f451afec602bc7f409364f33",
+        "sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f"
+      },
+      "state": "preparing",
+      "target_digest": "7a1a422ca6c06ccf11f39111c30eadc656b6ae2cb9807d9705752b1126a1a514"
+    }
+  }
 }
