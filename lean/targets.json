@@ -24,6 +24,30 @@
           "value": "EXAMPLE 给出前两项 $a(0)=a(1)=1$。猜想问的是，将级数的系数逐项模 $2$ 化简后，是否恰好得到 $1+x$。"
         }
       },
+      "review": {
+        "boundary_cases": "The defining sum includes endpoints 0 and N. The first two coefficients equal one, and degree two is the first degree in the parity assertion.",
+        "correspondence": {
+          "conclusion": "Even (PowerSeries.coeff n A) expresses integer evenness at every natural index n strictly greater than one.",
+          "correspondence": "At degree N the factor X ^ j shifts coefficients by j. The substitution k=N−j identifies the sum with FORMULA (2). The pinned uniqueness theorem identifies the normalized Lean witness with the source series.",
+          "definitions": "The entry name and FORMULA (1)–(2) define the series using coefficientwise absolute values of formal inverse powers, and EXAMPLE gives the reordered formula.",
+          "hypotheses": "Lean fixes the constant term at one and requires the coefficient equation at every natural degree. The source implies the same constant term at degree zero.",
+          "reviewer": "site-review-dJ_Vu4Otzyj8s7SeL-s9R6ciVf6kznAPaVoWN1TiBts",
+          "scope": "The entry poses one conjecture. The Catalan comparison with A000108, the cross-reference to A382122, the examples, and the program are contextual material.",
+          "source_statement": "The second COMMENTS entry of OEIS A383377 reads “Conjecture: a(n) is even for n > 1.”"
+        },
+        "dependencies": "The Mathlib inverse API represents the formal inverse when the constant term is one. The pinned TrureTuring module supplies existence, uniqueness and the parity proof.",
+        "domains": "The coefficients are integers, the ring is ℤ[[x]], and the indices and inverse exponents are natural numbers. OFFSET begins at zero.",
+        "evidence": {
+          "audit_sha256": "522ebe61952fda5aa5ae9bc187afa63dd1a415c3d420726cb0fe4e296bec63b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "179c17f4f8bf7f62330f9f9ec68d1f2a051fa448e3ce33ec80d60310dea0230d"
+        },
+        "nonvacuity": "The pinned generating_equation produces a normalized solution, and generating_unique identifies every such solution. The parity range begins at two and is infinite.",
+        "preparer": "site-publication-a570d37cd9652163f451afec602bc7f409364f33",
+        "reviewer": "site-review-dJ_Vu4Otzyj8s7SeL-s9R6ciVf6kznAPaVoWN1TiBts",
+        "source_sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f",
+        "target_digest": "7a1a422ca6c06ccf11f39111c30eadc656b6ae2cb9807d9705752b1126a1a514"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a570d37cd9652163f451afec602bc7f409364f33",
         "sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a1a422ca6c06ccf11f39111c30eadc656b6ae2cb9807d9705752b1126a1a514"
     }
   }
