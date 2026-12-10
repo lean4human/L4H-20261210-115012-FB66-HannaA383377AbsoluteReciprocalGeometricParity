@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the formal power series in $\\mathbb{Z}[[x]]$ with $a(0)=1$ defined by",
+      "id": "integer-series-and-normalization",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{abs}$ takes the absolute value of each coefficient, and $A(x)^{-j}$ is the $j$th power of the formal inverse of $A(x)$.",
+      "id": "absolute-formal-inverse-powers",
+      "lean_fragment": "PowerSeries.mk (fun k => |PowerSeries.coeff k (PowerSeries.invOfUnit A 1 ^ j)|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{j\\ge 0} x^j\\,\\operatorname{abs}\\!\\left(A(x)^{-j}\\right).$$\nHere $\\operatorname{abs}$ takes the absolute value of each coefficient, and $A(x)^{-j}$ is the $j$th power of the formal inverse of $A(x)$. At degree $N$, only the summands with $j\\le N$ contribute, so the equation means\n$$a(N)=\\sum_{j=0}^{N}\\left|[x^{N-j}]A(x)^{-j}\\right| \\qquad (N\\ge 0).$$",
+      "id": "finite-coefficient-equation",
+      "lean_fragment": "(∀ N : ℕ, PowerSeries.coeff N A =\n      ∑ j ∈ Finset.range (N + 1),\n        PowerSeries.coeff N (PowerSeries.X ^ j *\n          PowerSeries.mk (fun k => |PowerSeries.coeff k (PowerSeries.invOfUnit A 1 ^ j)|))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Hanna’s conjecture that, in OEIS A383377, $a(n)$ is even for every natural number $n>1$.",
+      "id": "evenness-at-indices-greater-than-one",
+      "lean_fragment": "∀ n : ℕ, 1 < n → Even (PowerSeries.coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a570d37cd9652163f451afec602bc7f409364f33",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the whole conjecture for the ordinary integer series and expresses the defining sum at each degree by a finite equation.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A383377. Its AUTHOR line dates the entry to May 15, 2025. The pinned TrureTuring module supplies the proof and identifies the normalized series.",
+      "motivation": "The defining operation takes absolute values coefficient by coefficient. Hanna’s conjecture asks whether every coefficient after the initial two is even.",
+      "statement": "Prove or disprove Hanna’s conjecture that, in OEIS A383377, $a(n)$ is even for every natural number $n>1$.",
+      "title": "Hanna’s parity conjecture for OEIS A383377"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标完整形式化整数系数生成级数的偶性猜想，并将生成级数的定义式写成每个次数上的有限和。",
+      "credit": "Paul D. Hanna 在 OEIS A383377 的 COMMENTS 中提出猜想。AUTHOR 行记载条目日期为 2025 年 5 月 15 日。固定的 TrureTuring 声明确认归一化级数并证明该猜想。",
+      "motivation": "生成级数的定义对各系数分别取绝对值。Hanna 的猜想问，这个定义是否使初始两项之后的所有系数均为偶数。",
+      "statement": "证明或否证 Hanna 的猜想。对每个大于 $1$ 的自然数 $n$，OEIS A383377 的第 $n$ 项 $a(n)$ 都是偶数。",
+      "title": "Hanna 关于 OEIS A383377 的偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115012-FB66-HannaA383377AbsoluteReciprocalGeometricParity",
+  "review_scope": {
+    "boundary_cases": "The defining sum includes endpoints 0 and N. The first two coefficients equal one, and degree two is the first degree in the parity assertion.",
+    "correspondence": {
+      "conclusion": "Even (PowerSeries.coeff n A) expresses integer evenness at every natural index n strictly greater than one.",
+      "correspondence": "At degree N the factor X ^ j shifts coefficients by j. The substitution k=N−j identifies the sum with FORMULA (2). The pinned uniqueness theorem identifies the normalized Lean witness with the source series.",
+      "definitions": "The entry name and FORMULA (1)–(2) define the series using coefficientwise absolute values of formal inverse powers, and EXAMPLE gives the reordered formula.",
+      "hypotheses": "Lean fixes the constant term at one and requires the coefficient equation at every natural degree. The source implies the same constant term at degree zero.",
+      "reviewer": "site-review-dJ_Vu4Otzyj8s7SeL-s9R6ciVf6kznAPaVoWN1TiBts",
+      "scope": "The entry poses one conjecture. The Catalan comparison with A000108, the cross-reference to A382122, the examples, and the program are contextual material.",
+      "source_statement": "The second COMMENTS entry of OEIS A383377 reads “Conjecture: a(n) is even for n > 1.”"
+    },
+    "dependencies": "The Mathlib inverse API represents the formal inverse when the constant term is one. The pinned TrureTuring module supplies existence, uniqueness and the parity proof.",
+    "domains": "The coefficients are integers, the ring is ℤ[[x]], and the indices and inverse exponents are natural numbers. OFFSET begins at zero.",
+    "nonvacuity": "The pinned generating_equation produces a normalized solution, and generating_unique identifies every such solution. The parity range begins at two and is infinite.",
+    "preparer": "site-publication-a570d37cd9652163f451afec602bc7f409364f33",
+    "reviewer": "site-review-dJ_Vu4Otzyj8s7SeL-s9R6ciVf6kznAPaVoWN1TiBts",
+    "source_sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f",
+    "target_digest": "7a1a422ca6c06ccf11f39111c30eadc656b6ae2cb9807d9705752b1126a1a514"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, second entry, “Conjecture: a(n) is even for n > 1.” The sequence is defined in FORMULA (1)–(2).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A383377. The pinned TrureTuring declaration hanna_conjecture proves the parity assertion at every index n > 1. The companion declarations generating_equation and generating_unique identify its series with the one in the entry.",
+    "revision": "a570d37cd9652163f451afec602bc7f409364f33",
+    "sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f"
+  },
+  "source_digest": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f",
+  "sources": {
+    "README.md": {
+      "sha256": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 1 →\n    (∀ N : ℕ, PowerSeries.coeff N A =\n      ∑ j ∈ Finset.range (N + 1),\n        PowerSeries.coeff N (PowerSeries.X ^ j *\n          PowerSeries.mk (fun k => |PowerSeries.coeff k (PowerSeries.invOfUnit A 1 ^ j)|))) →\n    ∀ n : ℕ, 1 < n → Even (PowerSeries.coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "7a1a422ca6c06ccf11f39111c30eadc656b6ae2cb9807d9705752b1126a1a514"
+  },
+  "target_id": "proposition"
+}

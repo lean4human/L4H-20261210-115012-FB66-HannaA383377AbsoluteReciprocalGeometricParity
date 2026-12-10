@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS OFFSET starts at zero, and EXAMPLE shows a(0)=a(1)=1. These two coefficients belong to the defining series and are outside the parity conclusion.",
+      "clause": "integer-series-and-normalization",
+      "conclusion": "The conclusion concerns the coefficients of the very same normalized series A at every natural degree greater than one.",
+      "definitions": "An element of PowerSeries ℤ represents the ordinary generating series with a(n) equal to its coefficient at natural degree n.",
+      "dependencies": "A constant coefficient of one is a unit in ℤ, so Mathlib’s invOfUnit A 1 under this premise is the formal inverse of A.",
+      "hypotheses": "At degree zero, the defining equation has just the inverse-power term with exponent zero and forces a(0)=1. The Lean premise agrees with the source.",
+      "nonvacuity": "At the pinned revision, generating_equation supplies generatingSeries satisfying the constant-term premise and the equation at every degree.",
+      "quantifiers": "Lean universally quantifies over formal integer series A and applies the conclusion only to series satisfying the normalization and every coefficient equation.",
+      "scope_and_credit": "Hanna’s FORMULA and EXAMPLE specify the sequence. TrureTuring’s generating_unique identifies every normalized Lean witness with that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent j=0 gives the identity series, which is unchanged by coefficientwise absolute value. The source’s table includes this row.",
+      "clause": "absolute-formal-inverse-powers",
+      "conclusion": "The unsigned inverse powers form the summands of the defining equation. The resulting coefficient of A is the quantity tested for evenness.",
+      "definitions": "PowerSeries.mk of the integer absolute values implements the entry name’s unsigned-coefficient operation on the jth power of the inverse series.",
+      "dependencies": "Lean forms the power of the formal inverse, extracts each coefficient, then takes its integer absolute value. Multiplication by X ^ j shifts degrees.",
+      "hypotheses": "The constant coefficient is one, which makes the formal inverse available for every nonnegative exponent j in the defining identity.",
+      "nonvacuity": "Unfolding the pinned absSeries in generating_equation gives this exact PowerSeries.mk construction for the normalized witness.",
+      "quantifiers": "For each inverse exponent j in the finite degree slice, Lean constructs a series by taking the absolute value of the coefficient at each natural index k.",
+      "scope_and_credit": "The entry name and FORMULA (1) specify the coefficientwise absolute-value operation. TrureTuring formalizes it as absSeries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j=0 and j=N. At N=0 it has just one term. The reordered formula under EXAMPLE uses these same inclusive bounds.",
+      "clause": "finite-coefficient-equation",
+      "conclusion": "The equations identify the series whose coefficients are tested for evenness. Both displays in the frozen assumptions express the same identity.",
+      "definitions": "At degree N, the factor X ^ j selects coefficient N−j before the shift for j≤N. Writing k=N−j gives OEIS FORMULA (2).",
+      "dependencies": "The formal series identity is captured by its finite coefficient sums at each degree, so this formalization requires no analytic convergence.",
+      "hypotheses": "All coefficients of the normalized series satisfy the identity. The displayed infinite sum has a finite degree-N slice because j>N contributes zero.",
+      "nonvacuity": "The pinned generating_equation gives a witness at all degrees, and generating_unique identifies every normalized witness of the equations.",
+      "quantifiers": "Lean requires the equality for every natural degree N and sums over all natural exponents j from zero through N inclusive.",
+      "scope_and_credit": "Hanna supplies the generating equation and the antidiagonal coefficient formula. The frozen Lean premise captures those two presentations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one are excluded and index two is included. EXAMPLE displays the coefficients 1, 1 and 2 at those three indices.",
+      "clause": "evenness-at-indices-greater-than-one",
+      "conclusion": "The frozen proposition asserts that a(n) is even at every n>1. The registered upstream theorem proves this positive assertion in full.",
+      "definitions": "PowerSeries.coeff n A is a(n). Applying Even to this integer coefficient expresses its divisibility by two.",
+      "dependencies": "The pinned generating_unique rewrites A as generatingSeries, which is mk a. Taking its nth coefficient gives the a n used by hanna_conjecture n hn.",
+      "hypotheses": "The sequence is defined by the constant term and the coefficient equations. The parity conclusion applies to each index satisfying only the cutoff 1<n.",
+      "nonvacuity": "The pinned generating_equation supplies a normalized series witness, and the allowable indices include two and every subsequent natural number.",
+      "quantifiers": "The COMMENT quantifies over every natural index n of A383377 with n>1. Lean has the same universal quantifier and the same strict inequality.",
+      "scope_and_credit": "Paul D. Hanna is credited with posing the conjecture in OEIS. The pinned TrureTuring declaration supplies the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "179c17f4f8bf7f62330f9f9ec68d1f2a051fa448e3ce33ec80d60310dea0230d",
+  "repository": "lean4human/L4H-20261210-115012-FB66-HannaA383377AbsoluteReciprocalGeometricParity",
+  "reviewer_operation": "site-review-dJ_Vu4Otzyj8s7SeL-s9R6ciVf6kznAPaVoWN1TiBts",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second COMMENTS entry contains the only conjecture. The entry name, OFFSET, FORMULA (1)–(2), and EXAMPLE justify the domain, normalization, coefficientwise absolute value, degree cutoff, and parity assertion. The Catalan comparison, the A382122 cross-reference, and the program pose no independent subquestion. The four clauses cover all premises and the full conclusion of the frozen target.",
+  "source_digest": "52d6097e5849702f65a10fe2c6e869db862f80153fef35ec150bc4e618a93a4f",
+  "target_id": "proposition"
+}
